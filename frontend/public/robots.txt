@@ -1,0 +1,14 @@
+
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://digidaksha.com/sitemap.xml
+
+# Important pages
+Allow: /about
+Allow: /services
+Allow: /contact
+Allow: /blog
+Allow: /scholarship
+Allow: /brand-audit
