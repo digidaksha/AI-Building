@@ -87,7 +87,7 @@ const Index = () => {
       <HeroSection 
         title="AI gave every founder the same brand strategy."
         subhead="We give you a point of view."
-        subtitle="AI gives you polished output. And it gave the same output to 200 other founders this week. We build the thinking, the positioning, the voice, the distinctiveness that makes your brand impossible to ignore — which the tools can't."
+        subtitle="AI gives you polished output. And it gave the same output to 200 other founders this week. We build the thinking, the positioning, the voice, the distinctiveness that makes your brand impossible to ignore, which the tools can't."
         ctaText="Book Your Brand Audit"
         ctaLink="/brand-audit"
         secondaryCta="See How It Works"
@@ -102,10 +102,10 @@ const Index = () => {
             <h2 className="text-4xl md:text-5xl font-bebas mb-6">We're the agency built for the AI branding problem.</h2>
             <div className="text-lg font-light mb-10 space-y-4 text-left">
               <p>
-                Every founder is using AI now. The result? A sea of brands that look alike, sound alike, and position alike — as they're all prompting the same tools with the same briefs.
+                Every founder is using AI now. The result? A sea of brands that look alike, sound alike, and position alike, as they're all prompting the same tools with the same briefs.
               </p>
               <p>
-                DigiDaksha exists for the founders who've noticed this problem. We combine human strategy with AI-powered execution, so that your brand has something which most brands in 2026 don't — a genuine point of view.
+                DigiDaksha exists for the founders who've noticed this problem. We combine human strategy with AI-powered execution, so that your brand has something which most brands in 2026 don't- a genuine point of view.
               </p>
               <p>
                 We work with a limited number of founders each quarter. When we take you on, we work like a co-founder, not an agency.
@@ -140,7 +140,7 @@ const Index = () => {
             <h2 className="section-title">Not For Everyone. Perfect For the Right Few.</h2>
             <div className="text-xl mb-12 space-y-4">
               <p>
-                We take on a limited number of founder-led brands each quarter. Not because we're precious about it — because the work requires genuine depth, and we'd rather do it properly for a few than superficially for many.
+                We take on a limited number of founder-led brands each quarter. Not because we're precious about it - because the work requires genuine depth, and we'd rather do it properly for a few than superficially for many.
               </p>
               <p>
                 If you're building something you actually believe in and want a brand that reflects that, let's talk.

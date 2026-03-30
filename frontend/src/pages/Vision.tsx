@@ -70,7 +70,7 @@ const Vision = () => {
   const earlyPartnerBenefits = [
     'Beta access to Brand Audit Tool and Brand OS before public launch',
     'Founder-tier pricing locked in for life',
-    'Your brand\'s data shapes the product — you get direct input into development',
+    'Your brand\'s data shapes the product - you get direct input into development',
     'Priority support and dedicated strategy sessions'
   ];
 
@@ -84,7 +84,7 @@ const Vision = () => {
       <HeroSection 
         title="The Future of Branding Isn't More AI."
         subhead="It's Knowing When to Stop Using It."
-        subtitle="AI has given every brand access to the same quality of output. The brands that win from here aren't the ones with better prompts — but the ones with a real point of view. Here's how we're building for that future."
+        subtitle="AI has given every brand access to the same quality of output. The brands that win from here aren't the ones with better prompts, but the ones with a real point of view. Here's how we're building for that future."
         ctaText="Book Your Brand Audit"
         ctaLink="/brand-audit"
         backgroundClass="bg-power text-white"
@@ -106,7 +106,7 @@ const Vision = () => {
                 In 2026, every founder has one. And they all sound the same.
               </p>
               <p>
-                AI is extraordinary at synthesis — it reads everything that exists and produces an optimized version of it. Which means when 10,000 founders prompt ChatGPT to "write my brand strategy," they get 10,000 polished, well-structured, completely indistinguishable brand strategies.
+                AI is extraordinary at synthesis - it reads everything that exists and produces an optimized version of it. Which means when 10,000 founders prompt ChatGPT to "write my brand strategy," they get 10,000 polished, well-structured, completely indistinguishable brand strategies.
               </p>
               <p>
                 The problem isn't the tool. The problem is founders mistaking output for thinking.
@@ -114,7 +114,7 @@ const Vision = () => {
               
               <div className="my-12 p-8 bg-stability text-white rounded-2xl">
                 <p className="text-xl md:text-2xl font-bebas text-center mb-0">
-                  The brands that will define their categories in the next five years aren't the ones using AI better. They're the ones using it for what it's actually good at — execution — while keeping the thinking, the positioning, and the point of view firmly human.
+                  The brands that will define their categories in the next five years aren't the ones using AI better. They're the ones using it for what it's actually good at - execution - while keeping the thinking, the positioning, and the point of view firmly human.
                 </p>
               </div>
               
@@ -145,7 +145,7 @@ const Vision = () => {
                 <h3 className="text-2xl font-bebas mb-4">What it does:</h3>
                 <div className="space-y-4 text-gray-700">
                   <p>
-                    We built a tool that does what we currently do manually for every client. It runs your brand through 12 distinctiveness parameters, checks for AI-dependency markers in your voice, positioning, visuals, and content — and gives you a single score that tells you exactly where you stand.
+                    We built a tool that does what we currently do manually for every client. It runs your brand through 12 distinctiveness parameters, checks for AI-dependency markers in your voice, positioning, visuals, and content, and gives you a single score that tells you exactly where you stand.
                   </p>
                   <p>
                     <strong>The Brand Distinctiveness Scorecard</strong> is the output. It shows you not just whether your brand is "good", but whether it's yours. Whether it sounds like you, or whether it sounds like the optimized average.
@@ -217,10 +217,10 @@ const Vision = () => {
                 <h3 className="text-2xl font-bebas mb-4">What it does:</h3>
                 <div className="space-y-4 text-gray-700">
                   <p>
-                    It is for brands with no identity yet — Brand OS builds the system.
+                    It is for brands with no identity yet - Brand OS builds the system.
                   </p>
                   <p>
-                    Give it context — your business model, your founder story, your competitors, your market, what you've tried before — and it generates a full brand identity framework built specifically around you. Not a template. Not a prompt output. A system that reflects what's genuinely different about your brand.
+                    Give it context - your business model, your founder story, your competitors, your market, what you've tried before - and it generates a full brand identity framework built specifically around you. Not a template. Not a prompt output. A system that reflects what's genuinely different about your brand.
                   </p>
                   <p>
                     Think of it as a brand strategist available at any hour, already briefed on everything that matters about your business.
@@ -280,7 +280,7 @@ const Vision = () => {
                 <h2 className="text-4xl font-bebas">Work With Us Now. Get Everything That Comes Next.</h2>
               </div>
               <p className="text-xl font-light mb-8">
-                Founders who engage with DigiDaksha today are building their brand on the same framework that will power both tools. When they launch, your brand migrates seamlessly — and you get access before anyone else.
+                Founders who engage with DigiDaksha today are building their brand on the same framework that will power both tools. When they launch, your brand migrates seamlessly, and you get access before anyone else.
               </p>
               <Link to="/brand-audit" className="btn-secondary">
                 Book Your Brand Audit
