@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { BrainCircuit, Layers, GitCompare } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
@@ -7,17 +6,17 @@ const WhyDifferent = () => {
   const differentiators = [
     {
       title: "Founder-Led",
-      description: "We understand the unique challenges founders face because we've been there. Our strategies are crafted for the ambitious visionaries who are reshaping industries.",
+      description: "We're not consultants who study founders from a distance. We are founders, building DigiDaksha. When we talk about positioning pressure, early-stage chaos, or the difficulty of standing out with a small team, we're talking from the same seat you're in.",
       icon: <GitCompare className="h-12 w-12 text-action mb-4" />
     },
     {
-      title: "AI-First",
-      description: "While others are catching up, we're pioneering AI integration in brand development. Our tools analyze, optimize, and amplify your brand presence with unparalleled precision.",
+      title: "Thinking-First",
+      description: "AI is incredible at synthesis. It learns from everything that exists and produces an optimised average. Optimised average = sounds like 400 other brands. We use AI for execution (the research, the copy, the speed). The strategy, the positioning, the point of view? That's still human. Yours and ours.",
       icon: <BrainCircuit className="h-12 w-12 text-action mb-4" />
     },
     {
       title: "System Thinking",
-      description: "We don't do one-off projects. We build interconnected brand systems that evolve with your business, ensuring consistent excellence across all touchpoints.",
+      description: "We don't do one-off projects. We build interconnected brand systems (strategy, content, legal, go-to-market) that evolve with your business. Everything connects. Nothing gets rebuilt from scratch six months later.",
       icon: <Layers className="h-12 w-12 text-action mb-4" />
     }
   ];
@@ -28,7 +27,7 @@ const WhyDifferent = () => {
         <div className="text-center mb-16">
           <h2 className="section-title">Why We're Different</h2>
           <p className="section-subtitle">
-            Our approach redefines what brand development means for ambitious founders
+            The branding industry is full of AI-first agencies. We're a thinking-first agency that uses AI to execute.
           </p>
         </div>
 

@@ -4,6 +4,7 @@ import { Send } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/components/ui/use-toast";
+import { subscribeNewsletter } from '@/lib/formHandler';
 
 const NewsletterSignup = () => {
   const [email, setEmail] = useState('');
@@ -25,15 +26,21 @@ const NewsletterSignup = () => {
     setLoading(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const result = await subscribeNewsletter(email);
       
-      toast({
-        title: "Success!",
-        description: "You've been subscribed to our newsletter.",
-      });
-      
-      setEmail('');
+      if (result.success) {
+        toast({
+          title: "Success!",
+          description: result.message,
+        });
+        setEmail('');
+      } else {
+        toast({
+          title: "Something went wrong.",
+          description: result.message,
+          variant: "destructive",
+        });
+      }
     } catch (error) {
       toast({
         title: "Something went wrong.",

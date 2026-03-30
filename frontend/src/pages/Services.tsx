@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Target, BookOpen, Layout, Shield, BarChart3, Sparkles, ArrowRight } from 'lucide-react';
@@ -11,7 +10,6 @@ const Services = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Handle scrolling to specific section
     const { state } = location;
     if (state && state.scrollTo) {
       const element = document.getElementById(state.scrollTo);
@@ -29,7 +27,7 @@ const Services = () => {
     {
       id: 'strategy',
       title: 'Strategy & Identity',
-      description: 'A comprehensive approach to brand building that aligns your business goals with market positioning.',
+      description: "Your brand's point of view, voice, visual system, and positioning. Built around what makes you genuinely different, not what performs well on a template.",
       icon: <Target size={48} className="text-action" />,
       features: [
         'Brand Strategy Development',
@@ -44,7 +42,7 @@ const Services = () => {
     {
       id: 'storytelling',
       title: 'Founder-Led Storytelling',
-      description: 'Transform your personal journey and vision into a compelling narrative that resonates with your audience.',
+      description: "Your story is your sharpest competitive asset. We turn your founder journey into content that builds authority, attracts the right clients, and creates a brand only you can own.",
       icon: <BookOpen size={48} className="text-white" />,
       features: [
         'Founder Story Framework',
@@ -59,7 +57,7 @@ const Services = () => {
     {
       id: 'content',
       title: 'Content Operations',
-      description: 'Scalable systems for creating, managing, and distributing brand content across all channels.',
+      description: "A content system that runs without you burning out - structured, consistent, and always tied back to your positioning. Built for founders, not content teams.",
       icon: <Layout size={48} className="text-action" />,
       features: [
         'Content Strategy',
@@ -73,8 +71,8 @@ const Services = () => {
     },
     {
       id: 'legal',
-      title: 'Legal & IP',
-      description: 'Protect your brand assets and intellectual property with comprehensive legal frameworks.',
+      title: 'Legal & IP Protection',
+      description: "Your brand name, assets, and identity, protected before someone else claims them. We set this up so you're building on solid ground from day one.",
       icon: <Shield size={48} className="text-white" />,
       features: [
         'Trademark Registration',
@@ -89,7 +87,7 @@ const Services = () => {
     {
       id: 'gtm',
       title: 'GTM Systems',
-      description: 'Strategic frameworks to launch and scale your brand efficiently in your target markets.',
+      description: "A go-to-market strategy that matches your positioning with the right channels, the right message, and the right timing. No generic funnels.",
       icon: <BarChart3 size={48} className="text-action" />,
       features: [
         'Go-to-Market Planning',
@@ -104,14 +102,14 @@ const Services = () => {
     {
       id: 'ai-analyzer',
       title: 'Brand Voice Analyzer',
-      description: 'AI-powered tool to ensure consistent messaging across all your brand touchpoints (Coming Soon).',
+      description: "AI-powered analysis that checks your content for distinctiveness, flags AI-dependency patterns, and scores how differentiated your brand voice actually is across platforms.",
       icon: <Sparkles size={48} className="text-white" />,
       features: [
         'Voice Consistency Analysis',
         'Tone & Style Recommendations',
-        'Content Performance Prediction',
+        'AI-Dependency Pattern Detection',
         'Competitor Differentiation Metrics',
-        'AI-Generated Content Suggestions'
+        'Distinctiveness Scoring'
       ],
       background: 'bg-action',
       textColor: 'text-white',
@@ -123,7 +121,7 @@ const Services = () => {
     <>
       <HeroSection 
         title="Our Services"
-        subtitle="Comprehensive brand solutions designed for founders who refuse to be forgotten"
+        subtitle="Built for founders who want to be remembered, not just ranked."
         ctaText="Book Your Brand Audit"
         ctaLink="/brand-audit"
         backgroundImage="https://images.unsplash.com/photo-1486718448742-163732cd1544?auto=format&fit=crop&q=80"
@@ -166,7 +164,7 @@ const Services = () => {
                 )}
                 {service.comingSoon && (
                   <Link 
-                    to="/vision" 
+                    to="/future-of-branding" 
                     className="btn-secondary"
                   >
                     Learn About Our Vision

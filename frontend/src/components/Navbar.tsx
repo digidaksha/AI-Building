@@ -33,6 +33,7 @@ const Navbar = () => {
     { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
     { name: 'Blog', path: '/blog' },
+    { name: 'Future of Branding', path: '/future-of-branding' },
     { name: 'Scholarship', path: '/scholarship' },
     { name: 'Contact', path: '/contact' },
   ];
@@ -56,7 +57,7 @@ const Navbar = () => {
                 DIGIDAKSHA
               </h2>
               <p className="text-sm font-bold mt-1 text-action">
-                Bold Brands Start Here
+                Strategy is still human.
               </p>
             </div>
           </div>
@@ -114,7 +115,7 @@ const Navbar = () => {
                   DIGIDAKSHA
                 </h2>
                 <p className="text-sm text-action font-bold mt-1">
-                  Bold Brands Start Here
+                  Strategy is still human.
                 </p>
               </div>
             </div>

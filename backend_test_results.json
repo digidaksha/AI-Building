@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "tests_run": 9,
+    "tests_passed": 9,
+    "success_rate": 100.0,
+    "timestamp": "2026-03-30T16:13:06.125420"
+  },
+  "results": [
+    {
+      "test_name": "Root API Endpoint",
+      "endpoint": "api/",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.283181,
+      "timestamp": "2026-03-30T16:13:04.865361",
+      "response_data": {
+        "message": "Hello World"
+      }
+    },
+    {
+      "test_name": "Get Status Checks",
+      "endpoint": "api/status",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.135716,
+      "timestamp": "2026-03-30T16:13:05.002472",
+      "response_data": []
+    },
+    {
+      "test_name": "Form Submission - Valid Data",
+      "endpoint": "api/form-submission",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.209573,
+      "timestamp": "2026-03-30T16:13:05.213449",
+      "response_data": {
+        "success": true,
+        "message": "Form submitted successfully. We will contact you shortly.",
+        "submission_id": "393cc545-bdc2-4fe2-a62b-3f942664b9a7"
+      }
+    },
+    {
+      "test_name": "Form Submission - Empty Data",
+      "endpoint": "api/form-submission",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.23096,
+      "timestamp": "2026-03-30T16:13:05.445836",
+      "response_data": {
+        "success": true,
+        "message": "Form submitted successfully. We will contact you shortly.",
+        "submission_id": "fd13d3d0-d0b2-4cc3-9766-8ab04a8b89d9"
+      }
+    },
+    {
+      "test_name": "Newsletter Subscription - Valid Email",
+      "endpoint": "api/newsletter-subscribe",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.182645,
+      "timestamp": "2026-03-30T16:13:05.629860",
+      "response_data": {
+        "success": true,
+        "message": "You've been subscribed to our newsletter!",
+        "submission_id": "b1852459-7539-4040-9158-6ee28ff33c8e"
+      }
+    },
+    {
+      "test_name": "Newsletter Subscription - Duplicate Email",
+      "endpoint": "api/newsletter-subscribe",
+      "method": "POST",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.123763,
+      "timestamp": "2026-03-30T16:13:05.754974",
+      "response_data": {
+        "success": true,
+        "message": "You're already subscribed to our newsletter!",
+        "submission_id": "b1852459-7539-4040-9158-6ee28ff33c8e"
+      }
+    },
+    {
+      "test_name": "Newsletter Subscription - Invalid Email",
+      "endpoint": "api/newsletter-subscribe",
+      "method": "POST",
+      "expected_status": 422,
+      "actual_status": 422,
+      "success": true,
+      "response_time": 0.139119,
+      "timestamp": "2026-03-30T16:13:05.895398",
+      "response_data": {
+        "detail": [
+          {
+            "type": "value_error",
+            "loc": [
+              "body",
+              "email"
+            ],
+            "msg": "value is not a valid email address: An email address must have an @-sign.",
+            "input": "invalid-email",
+            "ctx": {
+              "reason": "An email address must have an @-sign."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test_name": "Get All Form Submissions",
+      "endpoint": "api/form-submissions",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.111642,
+      "timestamp": "2026-03-30T16:13:06.008485",
+      "response_data": {
+        "submissions": [
+          {
+            "id": "647d3f7c-bacf-45cb-bef5-8c19d88a01b8",
+            "form_name": "test",
+            "submission_data": {
+              "name": "Test User",
+              "email": "test@test.com",
+              "message": "Hello"
+            },
+            "email_to": "info@digidaksha.com",
+            "created_at": "2026-03-04T11:06:02.424968+00:00"
+          },
+          {
+            "id": "393cc545-bdc2-4fe2-a62b-3f942664b9a7",
+            "form_name": "brand-audit",
+            "submission_data": {
+              "name": "Test User",
+              "email": "test@example.com",
+              "company": "Test Company",
+              "message": "This is a test submission"
+            },
+            "email_to": "info@digidaksha.com",
+            "created_at": "2026-03-30T16:13:05.162390+00:00"
+          },
+          {
+            "id": "fd13d3d0-d0b2-4cc3-9766-8ab04a8b89d9",
+            "form_name": "contact",
+            "submission_data": {},
+            "email_to": "info@digidaksha.com",
+            "created_at": "2026-03-30T16:13:05.425466+00:00"
+          }
+        ],
+        "count": 3
+      }
+    },
+    {
+      "test_name": "Get Form Submissions by Name",
+      "endpoint": "api/form-submissions?form_name=brand-audit",
+      "method": "GET",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_time": 0.114663,
+      "timestamp": "2026-03-30T16:13:06.124502",
+      "response_data": {
+        "submissions": [
+          {
+            "id": "393cc545-bdc2-4fe2-a62b-3f942664b9a7",
+            "form_name": "brand-audit",
+            "submission_data": {
+              "name": "Test User",
+              "email": "test@example.com",
+              "company": "Test Company",
+              "message": "This is a test submission"
+            },
+            "email_to": "info@digidaksha.com",
+            "created_at": "2026-03-30T16:13:05.162390+00:00"
+          }
+        ],
+        "count": 1
+      }
+    }
+  ]
+}

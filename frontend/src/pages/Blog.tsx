@@ -1,50 +1,64 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Calendar, Clock, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
+import { Helmet } from 'react-helmet-async';
 import HeroSection from '@/components/HeroSection';
 import ContactButton from '@/components/ContactButton';
+import { blogPosts } from '@/data/blogData';
 
 const Blog = () => {
-  const blogPosts = [
-    {
-      id: '1',
-      title: 'The Digi Daksha Promise - Empower Your Brand Digitally',
-      excerpt: 'Well, we\’re not just about profits, we\’re about making things better. Our mission is to elevate businesses and make a tangible impact—not just on the bottom line but on the way businesses operate, communicate, and grow.',
-      date: 'March 15, 2024',
-      readTime: '5 min read',
-      category: 'Our Promise',
-      pdfUrl: 'https://digidaksha.com/static/media/Dblog2.7d0bc36e2e2f85368f56.pdf#toolbar=0',
-      image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'
-    },
-    {
-      id: '2',
-      title: '7 Reasons Why Digital Marketing is Important for Your Business',
-      excerpt: 'Welcome to the wild world of digital marketing, where algorithms are your bestfriends, data is your crystal ball, and your target audience is just a click away.',
-      date: 'February 28, 2024',
-      readTime: '7 min read',
-      category: 'Market Strategy',
-      pdfUrl: 'https://digidaksha.com/static/media/Dblog1.3d7d9e9c51542da49a4c.pdf#toolbar=0',
-      image: 'https://images.unsplash.com/photo-1572044162444-ad60f128bdea?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'
-    },
-    {
-      id: '3',
-      title: 'Digital Marketing Fairy Tales vs Real Deals?',
-      excerpt: 'Digital marketing—that magical unicorn you thought would solve all your business woes.',
-      date: 'February 15, 2024',
-      readTime: '6 min read',
-      category: 'Market Strategy',
-      pdfUrl: 'https://digidaksha.com/static/media/Blog3.d81063646594d4dade49.pdf#toolbar=0',
-      image: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'
-    }
-  ];
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  const categories = [
-    'All', 'Brand Strategy', 'Brand Value', 'Market Strategy'
-  ];
+  const categories = ['All', ...Array.from(new Set(blogPosts.map(post => post.category)))];
+
+  const filteredPosts = activeCategory === 'All' 
+    ? blogPosts 
+    : blogPosts.filter(post => post.category === activeCategory);
+
+  // Structured data for blog listing
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "DigiDaksha Blog",
+    "description": "Expert guidance and thought leadership on brand strategy, digital marketing, and business growth.",
+    "url": "https://digidaksha.com/blog",
+    "publisher": {
+      "@type": "Organization",
+      "name": "DigiDaksha",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://digidaksha.com/lovable-uploads/d80c8165-2817-4c5f-89e4-a77be28d1507.png"
+      }
+    },
+    "blogPost": blogPosts.map(post => ({
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": post.excerpt,
+      "url": `https://digidaksha.com/blog/${post.slug}`,
+      "datePublished": post.date,
+      "image": post.image
+    }))
+  };
 
   return (
     <>
+      <Helmet>
+        <title>Blog - Digital Marketing & Brand Strategy Insights | DigiDaksha</title>
+        <meta name="description" content="Expert insights on digital marketing, brand strategy, and business growth. Read our latest articles and stay ahead of industry trends." />
+        <meta name="keywords" content="digital marketing blog, brand strategy insights, marketing tips, business growth, branding articles" />
+        
+        <meta property="og:title" content="DigiDaksha Blog - Digital Marketing & Brand Strategy Insights" />
+        <meta property="og:description" content="Expert insights on digital marketing, brand strategy, and business growth." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://digidaksha.com/blog" />
+        
+        <link rel="canonical" href="https://digidaksha.com/blog" />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+
       <HeroSection 
         title="Insights & Perspectives"
         subtitle="Expert guidance and thought leadership to help you build a brand that stands the test of time"
@@ -58,15 +72,17 @@ const Blog = () => {
           <div className="flex flex-col md:flex-row justify-between mb-12">
             <h2 className="text-4xl font-bebas mb-6 md:mb-0">Latest Articles</h2>
             
-            <div className="flex overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex overflow-x-auto pb-2 scrollbar-none gap-2">
               {categories.map((category, index) => (
                 <button
                   key={index}
-                  className={`px-4 py-2 mr-2 whitespace-nowrap rounded-full transition-colors ${
-                    index === 0 
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-4 py-2 whitespace-nowrap rounded-full transition-colors ${
+                    activeCategory === category 
                       ? 'bg-power text-white' 
-                      : 'bg-gray-100 hover:bg-gray-200'
+                      : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
                   }`}
+                  data-testid={`category-${category.toLowerCase().replace(' ', '-')}`}
                 >
                   {category}
                 </button>
@@ -75,15 +91,21 @@ const Blog = () => {
           </div>
           
           <div className="grid grid-cols-1 gap-12">
-            {blogPosts.map((post) => (
-              <article key={post.id} className="bg-clean rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg">
+            {filteredPosts.map((post) => (
+              <article 
+                key={post.id} 
+                className="bg-clean rounded-xl overflow-hidden transition-all duration-300 hover:shadow-lg"
+                data-testid={`blog-post-${post.id}`}
+              >
                 <div className="flex flex-col md:flex-row">
                   <div className="md:w-1/3">
-                    <img
-                      src={post.image}
-                      alt={post.title}
-                      className="w-full h-64 md:h-full object-cover"
-                    />
+                    <Link to={`/blog/${post.slug}`}>
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="w-full h-64 md:h-full object-cover hover:opacity-90 transition-opacity"
+                      />
+                    </Link>
                   </div>
                   <div className="md:w-2/3 p-8">
                     <div className="flex items-center gap-4 mb-4">
@@ -97,25 +119,32 @@ const Blog = () => {
                         <span>{post.readTime}</span>
                       </div>
                     </div>
-                    <h3 className="text-3xl font-bebas mb-4 text-power">{post.title}</h3>
+                    <Link to={`/blog/${post.slug}`}>
+                      <h3 className="text-3xl font-bebas mb-4 text-power hover:text-action transition-colors">
+                        {post.title}
+                      </h3>
+                    </Link>
                     <p className="text-gray-600 mb-6 line-clamp-3">{post.excerpt}</p>
-                    <a 
-                      href={post.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer" 
+                    <Link 
+                      to={`/blog/${post.slug}`}
                       className="inline-flex items-center text-action hover:text-power transition-colors font-semibold"
+                      data-testid={`read-more-${post.id}`}
                     >
                       Read Full Article <ChevronRight size={16} className="ml-1" />
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+          
+          {filteredPosts.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-gray-500 text-lg">No articles found in this category.</p>
+            </div>
+          )}
         </div>
       </section>
-      
-      
 
       <ContactButton />
     </>

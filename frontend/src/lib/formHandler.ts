@@ -1,9 +1,20 @@
-
-import { supabase } from '@/integrations/supabase/client';
-
 export interface FormData {
   [key: string]: string | number | boolean;
 }
+
+const getApiUrl = () => {
+  // Check for Vite environment variables first, then fallback to React
+  if (typeof import.meta !== 'undefined' && import.meta.env) {
+    return import.meta.env.VITE_BACKEND_URL || import.meta.env.REACT_APP_BACKEND_URL || '';
+  }
+  // Fallback for other environments
+  if (typeof process !== 'undefined' && process.env) {
+    return process.env.REACT_APP_BACKEND_URL || '';
+  }
+  return '';
+};
+
+const API_URL = getApiUrl();
 
 export const submitFormData = async (
   formName: string, 
@@ -11,54 +22,71 @@ export const submitFormData = async (
   emailTo: string = 'info@digidaksha.com'
 ): Promise<{ success: boolean; message: string }> => {
   try {
-    // Insert form submission to Supabase
-    const { error: insertError } = await supabase
-      .from('form_submission')
-      .insert({
+    const response = await fetch(`${API_URL}/api/form-submission`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
         form_name: formName,
-        submission_data: data,
-        email_to: emailTo,
-        created_at: new Date().toISOString()
-      });
-
-    if (insertError) {
-      console.error('Supabase insert error:', insertError);
-      return {
-        success: false,
-        message: 'Error storing form submission. Please try again.'
-      };
-    }
-
-    // Trigger email notification edge function
-    const { data: functionData, error: functionError } = await supabase.functions.invoke('send-form-notification', {
-      body: JSON.stringify({ formName, data, emailTo })
+        data: data,
+        email_to: emailTo
+      })
     });
 
-    if (functionError) {
-      console.error('Email notification error:', functionError);
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      console.error('Form submission failed:', errorData);
       return {
-        success: true,
-        message: 'Form submitted successfully, but we could not send an email notification. Our team will still process your submission.'
+        success: false,
+        message: errorData.detail || 'Error submitting form. Please try again.'
       };
     }
 
-    if (functionData && !functionData.success) {
-      console.error('Email service response error:', functionData);
-      return {
-        success: true,
-        message: 'Form submitted successfully, but there was an issue with email notification.'
-      };
-    }
-
+    const result = await response.json();
     return {
-      success: true,
-      message: 'Form submitted successfully. We will contact you shortly.'
+      success: result.success,
+      message: result.message
     };
   } catch (error) {
     console.error('Form submission error:', error);
     return {
       success: false,
       message: 'There was a problem submitting your form. Please try again later.'
+    };
+  }
+};
+
+export const subscribeNewsletter = async (
+  email: string
+): Promise<{ success: boolean; message: string }> => {
+  try {
+    const response = await fetch(`${API_URL}/api/newsletter-subscribe`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ email })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      return {
+        success: false,
+        message: errorData.detail || 'Error subscribing. Please try again.'
+      };
+    }
+
+    const result = await response.json();
+    return {
+      success: result.success,
+      message: result.message
+    };
+  } catch (error) {
+    console.error('Newsletter subscription error:', error);
+    return {
+      success: false,
+      message: 'There was a problem with your subscription. Please try again later.'
     };
   }
 };
@@ -70,34 +98,26 @@ export const exportFormDataAsCSV = (data: FormData[], filename: string = 'form-d
     return;
   }
 
-  // Create header row from the first object's keys
   const headers = Object.keys(data[0]);
   
-  // Create CSV content
   const csvContent = [
-    // Header row
     headers.join(','),
-    // Data rows
     ...data.map(row => {
       return headers.map(header => {
-        // Handle values with commas by wrapping in quotes
         const value = row[header]?.toString() || '';
         return value.includes(',') ? `"${value}"` : value;
       }).join(',');
     })
   ].join('\n');
   
-  // Create and trigger download
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const link = document.createElement('a');
   
-  // Create a URL for the blob
   const url = URL.createObjectURL(blob);
   link.setAttribute('href', url);
   link.setAttribute('download', filename);
   link.style.visibility = 'hidden';
   
-  // Add to document, trigger download, and clean up
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
