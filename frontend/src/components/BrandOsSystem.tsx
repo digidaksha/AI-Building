@@ -6,22 +6,22 @@ const BrandOsSystem = () => {
   const sprints = [
     {
       number: "01",
-      title: "Brief",
-      description: "Give your brand's context to the tool.",
+      title: "Reboot",
+      description: "Diagnose what's generic. Audit your current brand, positioning, and voice. Find your real point of difference.",
       icon: <Braces className="h-12 w-12 text-action mb-4" />,
       bgColor: "bg-gradient-to-br from-white to-innovation/10"
     },
     {
       number: "02",
-      title: "Brand Strategy",
-      description: "Build the strategy layer. Brand Archetype, Core brand values, Brand story, positioning, Brand promise, Customer avatar, that keep your brand consistent and distinctive.",
+      title: "Systemize",
+      description: "Build the operating layer. Content systems, legal setup, brand voice guidelines, and AI-usage rules that keep your brand consistent and distinctive.",
       icon: <Workflow className="h-12 w-12 text-action mb-4" />,
       bgColor: "bg-gradient-to-br from-white to-clean"
     },
     {
       number: "03",
-      title: "Brand Guidelines",
-      description: "Go to market with precision all aligned to the positioning we built in Sprint 01.",
+      title: "Scale",
+      description: "Go to market with precision. Partnerships, PR, funnel, and monetization strategy, all aligned to the positioning we built in Sprint 01.",
       icon: <Rocket className="h-12 w-12 text-action mb-4" />,
       bgColor: "bg-gradient-to-br from-white to-innovation/10"
     }
