@@ -30,13 +30,15 @@ const About = () => {
       name: "Ravinder Reddy Palla",
       title: "Founder & Brand Strategist",
       bio: "Visionary, strategist, digital guru. Ravinder isn't just at the helm of our ship; he's the compass guiding us through the digital seas. His foresight has propelled countless brands into the spotlight.",
-      image: "/lovable-uploads/new-ravinder.png"
+      image: "/lovable-uploads/new-ravinder.png",
+      imagePosition: "center top"
     },
     {
       name: "Shyni Bodda",
       title: "Co-Founder & Creative Director",
       bio: "Visionary, strategist, digital guru. Ravinder isn't just at the helm of our ship; he's the compass guiding us through the digital seas. His foresight has propelled countless brands into the spotlight.",
-      image: "/lovable-uploads/new-shyni.png"
+      image: "/lovable-uploads/new-shyni.png",
+      imagePosition: "center 35%"
     }
   ];
 
@@ -141,7 +143,8 @@ const About = () => {
                 <img 
                   src={member.image} 
                   alt={member.name}
-                  className="w-full h-64 object-cover object-center"
+                  className="w-full h-72 object-cover"
+                  style={{ objectPosition: member.imagePosition }}
                 />
                 <div className="p-8">
                   <h3 className="text-2xl font-bebas mb-1">{member.name}</h3>
