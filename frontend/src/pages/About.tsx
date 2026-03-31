@@ -38,7 +38,7 @@ const About = () => {
       title: "Co-Founder & Creative Director",
       bio: "Visionary, strategist, digital guru. Ravinder isn't just at the helm of our ship; he's the compass guiding us through the digital seas. His foresight has propelled countless brands into the spotlight.",
       image: "/lovable-uploads/new-shyni.png",
-      imagePosition: "center 35%"
+      imagePosition: "center 45%"
     }
   ];
 
@@ -143,7 +143,7 @@ const About = () => {
                 <img 
                   src={member.image} 
                   alt={member.name}
-                  className="w-full h-72 object-cover"
+                  className="w-full h-80 object-cover"
                   style={{ objectPosition: member.imagePosition }}
                 />
                 <div className="p-8">
